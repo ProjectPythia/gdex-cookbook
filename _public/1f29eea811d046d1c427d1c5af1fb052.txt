@@ -1,5 +1,5 @@
 [31m---------------------------------------------------------------------------[39m
-[31mFileNotFoundError[39m                         Traceback (most recent call last)
+[31mClientResponseError[39m                       Traceback (most recent call last)
 [36mFile [39m[32m~/micromamba/envs/gdex-cookbook/lib/python3.12/site-packages/fsspec/implementations/reference.py:842[39m, in [36mReferenceFileSystem._cat_file[39m[34m(self, path, start, end, **kwargs)[39m
 [32m    841[39m [38;5;28;01mtry[39;00m:
 [32m--> [39m[32m842[39m     [38;5;28;01mreturn[39;00m [38;5;28;01mawait[39;00m [38;5;28mself[39m.fss[protocol]._cat_file(
@@ -12,12 +12,21 @@
 [32m--> [39m[32m250[39m     [30;43mself[39;49m[30;43m.[39;49m[30;43m_raise_not_found_for_status[39;49m[30;43m([39;49m[30;43mr[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43murl[39;49m[30;43m)[39;49m
 [32m    251[39m [38;5;28;01mreturn[39;00m out
 
-[36mFile [39m[32m~/micromamba/envs/gdex-cookbook/lib/python3.12/site-packages/fsspec/implementations/http.py:232[39m, in [36mHTTPFileSystem._raise_not_found_for_status[39m[34m(self, response, url)[39m
-[32m    231[39m [38;5;28;01mif[39;00m response.status == [32m404[39m:
-[32m--> [39m[32m232[39m     [38;5;28;01mraise[39;00m [38;5;167;01mFileNotFoundError[39;00m(url)
-[32m    233[39m response.raise_for_status()
+[36mFile [39m[32m~/micromamba/envs/gdex-cookbook/lib/python3.12/site-packages/fsspec/implementations/http.py:233[39m, in [36mHTTPFileSystem._raise_not_found_for_status[39m[34m(self, response, url)[39m
+[32m    232[39m     [38;5;28;01mraise[39;00m [38;5;167;01mFileNotFoundError[39;00m(url)
+[32m--> [39m[32m233[39m [30;43mresponse[39;49m[30;43m.[39;49m[30;43mraise_for_status[39;49m[30;43m([39;49m[30;43m)[39;49m
 
-[31mFileNotFoundError[39m: https://osdf-director.osg-htc.org/ncar/gdex/d633000/e5.oper.fc.sfc.meanflux/202207/e5.oper.fc.sfc.meanflux.235_055_mtpr.ll025sc.2022070106_2022071606.nc
+[36mFile [39m[32m~/micromamba/envs/gdex-cookbook/lib/python3.12/site-packages/aiohttp/client_reqrep.py:842[39m, in [36mClientResponse.raise_for_status[39m[34m(self)[39m
+[32m    840[39m     [38;5;28mself[39m.release()
+[32m--> [39m[32m842[39m [38;5;28;01mraise[39;00m ClientResponseError(
+[32m    843[39m     [38;5;28mself[39m.request_info,
+[32m    844[39m     [38;5;28mself[39m.history,
+[32m    845[39m     status=[38;5;28mself[39m.status,
+[32m    846[39m     message=[38;5;28mself[39m.reason,
+[32m    847[39m     headers=[38;5;28mself[39m.headers,
+[32m    848[39m )
+
+[31mClientResponseError[39m: 502, message='Bad Gateway', url='https://osdfcache3.ligo.caltech.edu:8443/ncar/gdex/d633000/e5.oper.fc.sfc.meanflux/202207/e5.oper.fc.sfc.meanflux.235_055_mtpr.ll025sc.2022070106_2022071606.nc'
 
 The above exception was the direct cause of the following exception:
 
