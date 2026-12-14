@@ -26,7 +26,7 @@
 [32m    847[39m     headers=[38;5;28mself[39m.headers,
 [32m    848[39m )
 
-[31mClientResponseError[39m: 502, message='Bad Gateway', url='https://ucsd-t2-cache.nationalresearchplatform.org:8443/ncar/gdex/d633000/e5.oper.fc.sfc.meanflux/202207/e5.oper.fc.sfc.meanflux.235_055_mtpr.ll025sc.2022070106_2022071606.nc'
+[31mClientResponseError[39m: 502, message='Bad Gateway', url='https://osdfcache.ligo.caltech.edu:8443/ncar/gdex/d633000/e5.oper.fc.sfc.meanflux/202207/e5.oper.fc.sfc.meanflux.235_055_mtpr.ll025sc.2022070106_2022071606.nc'
 
 The above exception was the direct cause of the following exception:
 
